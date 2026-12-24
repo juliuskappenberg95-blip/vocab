@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Trainer 6</title>
+<style>
+:root{--bg:#f7f7f7;--card:#fff;--text:#222;--mut:#717171;--line:#ebebeb;--acc:#ff385c;--grad:linear-gradient(135deg,#ff385c,#e00b7a);--green:#16a34a;--red:#dc2626;--gold:#f59e0b;--shadow:0 6px 24px rgba(0,0,0,.08);--p1:#ef4444;--p2:#f97316;--p3:#eab308;--p4:#84cc16;--p5:#22c55e;--p6:#0ea5e9}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1e1e1e;--text:#f5f5f5;--mut:#a0a0a0;--line:#2e2e2e;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+header{display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--card)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+header b{font-size:20px;flex:1;letter-spacing:-.02em}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0}
+.icon-btn:active{transform:scale(.94)}
+main{flex:1;overflow-y:auto;padding:18px 16px 28px;max-width:640px;width:100%;margin:0 auto}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:6px 0;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+nav button.on{color:var(--acc)}
+input,select,textarea{width:100%;font:inherit;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);margin:6px 0 12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+textarea{min-height:76px;resize:vertical}
+label{font-size:12px;color:var(--mut);font-weight:600}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;border-radius:12px;font-weight:600}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--grad);color:#fff;border:0}
+.btn.dark{background:var(--text);color:var(--card);border:0}
+.btn.danger{color:var(--red)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+h1{font-size:28px;letter-spacing:-.03em;margin:4px 0 14px}
+h2{margin:4px 0 12px;font-size:22px;letter-spacing:-.02em}h3{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.mut{color:var(--mut);font-size:14px}
+.ctx{display:inline-flex;align-items:center;gap:6px;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.big{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;color:#fff;font-weight:700}
+.phases{display:flex;gap:6px;margin:4px 0 16px}
+.phases i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.term{font-size:34px;font-weight:800;margin:8px 0 20px;word-break:break-word;letter-spacing:-.02em}
+.ans{font-size:30px;font-weight:800;margin:4px 0 10px;word-break:break-word;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{padding:10px 14px;border-radius:14px;background:var(--bg);margin-bottom:10px}
+.note{padding:12px 14px;border-radius:14px;background:var(--bg);margin:10px 0;font-style:italic}
+.check{width:100%;padding:19px;font-size:18px;font-weight:800;letter-spacing:.1em;border:0;border-radius:16px;background:var(--text);color:var(--card)}
+.rw{display:flex;gap:12px;margin-top:16px}
+.rw button{flex:1;padding:32px 0;font-size:21px;font-weight:800;border:0;border-radius:20px;color:#fff;letter-spacing:.06em;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.rw button:active{transform:scale(.97)}
+.rw .right{background:var(--green)}.rw .wrong{background:var(--red)}
+.rw button:disabled{background:var(--line);color:var(--mut);box-shadow:none}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ghost{background:none;border:0;color:var(--text);padding:8px;font-size:15px;font-weight:600}
+.slide{animation:slide .25s ease}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.w{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.w:last-child{border:0}.w .t{min-width:0;flex:1}.w small{color:var(--mut);display:block;margin-top:2px}
+.cb{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:14px}
+.cb.on{background:var(--acc);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.kpi b{font-size:30px;display:block;letter-spacing:-.03em}.kpi span{font-size:12px;color:var(--mut);font-weight:600}
+.seg{display:flex;gap:4px;margin-bottom:12px;background:var(--bg);padding:4px;border-radius:14px}.seg button{flex:1;padding:9px;border:0;background:none;color:var(--mut);border-radius:11px;font-weight:600}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-size:12px}
+.up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}
+.hero{background:var(--grad);color:#fff}
+.hero .mut{color:#ffe3ea}
+.hero .btn{background:#fff;color:#c2185b;border:0}
+#modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:30}
+#modal.on{display:flex}#modal>div{background:var(--card);width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:22px;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:var(--card);padding:12px 18px;border-radius:14px;display:none;z-index:40;max-width:90%;font-weight:600}
+.selbar{position:sticky;bottom:6px;display:flex;gap:6px;align-items:center;background:var(--text);color:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow-x:auto;margin-top:12px}
+.selbar b{white-space:nowrap;margin-right:4px}
+.selbar button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;white-space:nowrap;background:rgba(127,127,127,.25);color:var(--card)}
+.selbar button.del{background:var(--red);color:#fff}
+.phsel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#fx{position:fixed;top:calc(8px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.pop{position:relative;padding:13px 24px;border-radius:99px;color:#fff;font-weight:800;font-size:18px;box-shadow:0 10px 30px #0005}
+.pop.good{background:linear-gradient(90deg,#16a34a,#22c55e);animation:good 1.8s ease forwards}
+.pop.gold{background:linear-gradient(90deg,#f59e0b,#fb923c);animation:good 2.2s ease forwards}
+.pop.bad{background:linear-gradient(90deg,#dc2626,#f97316);animation:bad 1s ease forwards}
+@keyframes good{0%{transform:translateY(-70px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}30%{transform:scale(1)}80%{transform:scale(1);opacity:1}100%{transform:translateY(-30px);opacity:0}}
+@keyframes bad{0%{transform:translateY(-60px);opacity:0}12%{transform:translateY(0);opacity:1}25%{transform:translateX(-10px)}40%{transform:translateX(10px)}55%{transform:translateX(-7px)}70%{transform:translateX(5px)}85%{transform:none;opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.spark{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;animation:spark 1.4s ease-out forwards}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+</style>
+</head>
+<body>
+<header><div class="logo">6</div><b>Trainer 6</b><button class="icon-btn" id="menuBtn" onclick="toggleSettings()" aria-label="Settings"></button></header>
+<main id="view"></main>
+<nav id="tabs"></nav>
+<div id="fx"></div><div id="modal" onclick="if(event.target===this)closeModal()"><div id="mbox"></div></div><div id="toast"></div>
+
+<script>
+/* ===== Translations ===== */
+const I18N={
+en:{tab_learn:'Learn',tab_words:'Words',tab_set:'Settings',tab_stats:'Stats',noLang:'No language',
+wel_title:'Welcome 👋',wel_text:'Which language do you want to learn, and in which language should the words appear?',wel_learn:'I want to learn',wel_native:'Words are shown in',create:'Create',fillBoth:'Fill in both languages',
+dueNow:'Due now',phase1info:'{a} new or failed (phase 1) · {b} reviews in phases 2–6',start:'Start practising',allDone:'All done for today 🎉',nextReview:'Next review: {d}',phases:'Phases',
+noWordsTitle:'No words yet',noWordsText:'Add word pairs in the Words tab or sync a Google Sheet in Settings.',addWords:'Add words',
+sessDone:'Session complete',sessText:'{n} answers this session. Nothing left in the queue.',done:'Done',back:'‹ Back',left:'{n} left',phaseN:'Phase {n}',edit:'Edit',
+typeHint:'Type the {l} translation…',check:'CHECK',youTyped:'You typed:',nothing:'(nothing)',exact:'✓ exact match',wrong:'WRONG',right:'RIGHT',
+fxUp:'✓ Phase {a} → {b}',fxLearned:'🏆 Learned! Done for good',fxDown:'✗ Back to Phase 1',
+editTitle:'Edit word pair',exLabel:'Example phrase / info',del:'Delete',cancel:'Cancel',save:'Save',restart:'Learn again',bothReq:'Both words are required',confirmDel:'Delete this word pair?',
+addTitle:'Add word pair',add:'Add',exOpt:'Example phrase / info (optional)',search:'Search…',nWords:'{n} words',more:'…and {n} more (use search)',already:'Already in your list',added:'Added ✓',
+select:'Select',selectAll:'All',nSel:'{n} selected',moveUp:'Phase +1',moveDown:'Phase −1',moveTo:'Move to…',confirmBulkDel:'Delete {n} words permanently?',moved:'{n} words moved',moveToTitle:'Move {n} words to…',
+mLearned:'Learned',
+sMsgStreak:'🔥 {n}-day streak – keep it alive today!',sMsgUp:'You moved {n} words up a phase in the last 7 days.',sMsgLearned:'{n} words fully learned. 🏆',sMsgToday:'{n} reviews today – nice start!',sMsgStart:'Start a short session today – 5 minutes is enough.',sMsgEmpty:'Add your first words to see progress here.',
+kTotal:'Total words',kMastery:'Mastery level',kStreak:'Day streak',kAcc:'Accuracy (30 days)',best:'best {n}',wpp:'Words per phase',activity:'Activity',r7:'7 days',r30:'30 days',r12:'12 months',legR:'right',legW:'wrong',growth:'Growth',th7:'7d vs prev',thM:'MoM',thY:'YoY',rowUp:'Phase-ups',rowRight:'Right answers',rowNew:'New words',vs:'vs',isNew:'new',heat:'Last 15 weeks',
+uiLang:'App language',languages:'Learning languages',tapToSwitch:'Tap a language to make it active.',shownIn:'shown in',learnPh:'Learn (English)',shownPh:'Shown in (German)',addLangBtn:'+ Add language',confirmDelLang:'Delete this language and all its words?',
+gTitle:'Google Sheets sync – {l}',gInfo:'New rows you add in the Sheet are imported automatically (on app start and via “Sync now”).',clientId:'Google OAuth Client ID',openSheet:'Open linked sheet ↗',syncNow:'Sync now',createTpl:'Create template Sheet in Google Drive',chooseSheet:'Choose existing Sheet from Drive',gCols:'Existing sheets must use columns A = {a}, B = {b}, C = example, D = status (leave empty).',
+chooseTitle:'Choose a Sheet',pasteLink:'…or paste a Sheet link',pick:'Select',noSheets:'No sheets found',
+learning:'Learning',batchSize:'Phase-1 batch size',reminder:'Daily reminder',notifyMe:'Notify me when words are due',time:'Time',testNotif:'Send test notification',notifNote:'Android may delay background reminders. Opening the app after your set time also triggers today’s reminder.',
+permStatus:'Permission: {s}',pGranted:'allowed',pDenied:'blocked',pDefault:'not asked yet',
+nHelpTitle:'Notifications are blocked',nHelpText:'Allow them in Android: Settings → Apps → Trainer 6 (or Chrome) → Notifications → Allow. If you use the website in Chrome: ⋮ → Settings → Site settings → Notifications → allow this site. Then come back and tap the test button again.',
+backup:'Backup',exp:'Export JSON',imp:'Import JSON',
+tStorage:'Storage full or blocked!',tImported:'Imported',tBad:'Not a valid backup file',tReplace:'Replace ALL current data with this backup?',tNoNotif:'Notifications not supported',tCreated:'Sheet created in your Drive',tSync:'Syncing…',tNew:'{n} new words imported',tUp:'Up to date',tAuto:'{n} words imported from Sheet',
+eClient:'Enter your Google OAuth Client ID first',eOffline:'Cannot reach Google (offline?)',eSign:'Sign-in failed',
+shHdr:'Example phrase / info',shStatus:'Status – do not edit',shProt1:'Header – do not edit',shProt2:'Managed by the app – do not edit',
+nTitle:'Time to practise 📚',nBody:'{n} words are waiting for you.',nTest:'Test: notifications work.'},
+de:{tab_learn:'Lernen',tab_words:'Wörter',tab_set:'Einstellungen',tab_stats:'Statistik',noLang:'Keine Sprache',
+wel_title:'Willkommen 👋',wel_text:'Welche Sprache möchtest du lernen und in welcher Sprache sollen die Wörter angezeigt werden?',wel_learn:'Ich möchte lernen',wel_native:'Wörter werden angezeigt in',create:'Erstellen',fillBoth:'Bitte beide Sprachen ausfüllen',
+dueNow:'Jetzt fällig',phase1info:'{a} neu oder falsch (Phase 1) · {b} Wiederholungen in Phase 2–6',start:'Training starten',allDone:'Für heute alles erledigt 🎉',nextReview:'Nächste Wiederholung: {d}',phases:'Phasen',
+noWordsTitle:'Noch keine Wörter',noWordsText:'Füge Wortpaare im Tab „Wörter“ hinzu oder synchronisiere ein Google Sheet in den Einstellungen.',addWords:'Wörter hinzufügen',
+sessDone:'Sitzung abgeschlossen',sessText:'{n} Antworten in dieser Sitzung. Nichts mehr in der Warteschlange.',done:'Fertig',back:'‹ Zurück',left:'noch {n}',phaseN:'Phase {n}',edit:'Bearbeiten',
+typeHint:'{l}-Übersetzung eingeben…',check:'PRÜFEN',youTyped:'Deine Eingabe:',nothing:'(nichts)',exact:'✓ exakt richtig',wrong:'FALSCH',right:'RICHTIG',
+fxUp:'✓ Phase {a} → {b}',fxLearned:'🏆 Gelernt! Für immer erledigt',fxDown:'✗ Zurück zu Phase 1',
+editTitle:'Wortpaar bearbeiten',exLabel:'Beispielsatz / Info',del:'Löschen',cancel:'Abbrechen',save:'Speichern',restart:'Erneut lernen',bothReq:'Beide Wörter sind erforderlich',confirmDel:'Dieses Wortpaar löschen?',
+addTitle:'Wortpaar hinzufügen',add:'Hinzufügen',exOpt:'Beispielsatz / Info (optional)',search:'Suchen…',nWords:'{n} Wörter',more:'…und {n} weitere (Suche nutzen)',already:'Bereits in deiner Liste',added:'Hinzugefügt ✓',
+select:'Auswählen',selectAll:'Alle',nSel:'{n} ausgewählt',moveUp:'Phase +1',moveDown:'Phase −1',moveTo:'Verschieben nach…',confirmBulkDel:'{n} Wörter endgültig löschen?',moved:'{n} Wörter verschoben',moveToTitle:'{n} Wörter verschieben nach…',
+mLearned:'Gelernt',
+sMsgStreak:'🔥 {n} Tage in Folge – halte die Serie heute am Leben!',sMsgUp:'Du hast in den letzten 7 Tagen {n} Wörter eine Phase weitergebracht.',sMsgLearned:'{n} Wörter komplett gelernt. 🏆',sMsgToday:'{n} Wiederholungen heute – guter Start!',sMsgStart:'Starte heute eine kurze Sitzung – 5 Minuten reichen.',sMsgEmpty:'Füge deine ersten Wörter hinzu, um Fortschritte zu sehen.',
+kTotal:'Wörter gesamt',kMastery:'Lernstand',kStreak:'Tage in Folge',kAcc:'Trefferquote (30 Tage)',best:'Rekord {n}',wpp:'Wörter pro Phase',activity:'Aktivität',r7:'7 Tage',r30:'30 Tage',r12:'12 Monate',legR:'richtig',legW:'falsch',growth:'Entwicklung',th7:'7 T. vs. zuvor',thM:'MoM',thY:'YoY',rowUp:'Phasenaufstiege',rowRight:'Richtige Antworten',rowNew:'Neue Wörter',vs:'vs.',isNew:'neu',heat:'Letzte 15 Wochen',
+uiLang:'App-Sprache',languages:'Lernsprachen',tapToSwitch:'Tippe auf eine Sprache, um sie zu aktivieren.',shownIn:'angezeigt in',learnPh:'Lernen (Englisch)',shownPh:'Angezeigt in (Deutsch)',addLangBtn:'+ Sprache hinzufügen',confirmDelLang:'Diese Sprache und alle Wörter löschen?',
+gTitle:'Google-Sheets-Sync – {l}',gInfo:'Neue Zeilen im Sheet werden automatisch importiert (beim App-Start und über „Jetzt synchronisieren“).',clientId:'Google OAuth Client-ID',openSheet:'Verknüpftes Sheet öffnen ↗',syncNow:'Jetzt synchronisieren',createTpl:'Vorlage in Google Drive erstellen',chooseSheet:'Vorhandenes Sheet aus Drive wählen',gCols:'Vorhandene Sheets benötigen Spalte A = {a}, B = {b}, C = Beispiel, D = Status (leer lassen).',
+chooseTitle:'Sheet auswählen',pasteLink:'…oder Sheet-Link einfügen',pick:'Wählen',noSheets:'Keine Sheets gefunden',
+learning:'Lernen',batchSize:'Stapelgröße Phase 1',reminder:'Tägliche Erinnerung',notifyMe:'Erinnere mich, wenn Wörter fällig sind',time:'Uhrzeit',testNotif:'Testbenachrichtigung senden',notifNote:'Android kann Hintergrund-Erinnerungen verzögern. Öffnest du die App nach der eingestellten Uhrzeit, wird die Erinnerung ebenfalls ausgelöst.',
+permStatus:'Berechtigung: {s}',pGranted:'erlaubt',pDenied:'blockiert',pDefault:'noch nicht gefragt',
+nHelpTitle:'Benachrichtigungen sind blockiert',nHelpText:'Erlaube sie in Android: Einstellungen → Apps → Trainer 6 (oder Chrome) → Benachrichtigungen → Zulassen. Bei Nutzung der Website in Chrome: ⋮ → Einstellungen → Websiteeinstellungen → Benachrichtigungen → diese Website erlauben. Danach hier erneut auf den Testbutton tippen.',
+backup:'Backup',exp:'JSON exportieren',imp:'JSON importieren',
+tStorage:'Speicher voll oder blockiert!',tImported:'Importiert',tBad:'Keine gültige Backup-Datei',tReplace:'ALLE aktuellen Daten durch dieses Backup ersetzen?',tNoNotif:'Benachrichtigungen werden nicht unterstützt',tCreated:'Sheet in deinem Drive erstellt',tSync:'Synchronisiere…',tNew:'{n} neue Wörter importiert',tUp:'Alles aktuell',tAuto:'{n} Wörter aus dem Sheet importiert',
+eClient:'Bitte zuerst die Google OAuth Client-ID eingeben',eOffline:'Google nicht erreichbar (offline?)',eSign:'Anmeldung fehlgeschlagen',
+shHdr:'Beispielsatz / Info',shStatus:'Status – nicht bearbeiten',shProt1:'Kopfzeile – nicht bearbeiten',shProt2:'Von der App verwaltet – nicht bearbeiten',
+nTitle:'Zeit zum Lernen 📚',nBody:'{n} Wörter warten auf dich.',nTest:'Test: Benachrichtigungen funktionieren.'},
+es:{tab_learn:'Aprender',tab_words:'Palabras',tab_set:'Ajustes',tab_stats:'Estadísticas',noLang:'Sin idioma',
+wel_title:'Bienvenido 👋',wel_text:'¿Qué idioma quieres aprender y en qué idioma quieres ver las palabras?',wel_learn:'Quiero aprender',wel_native:'Las palabras se muestran en',create:'Crear',fillBoth:'Rellena ambos idiomas',
+dueNow:'Pendientes ahora',phase1info:'{a} nuevas o falladas (fase 1) · {b} repasos en fases 2–6',start:'Empezar a practicar',allDone:'Todo listo por hoy 🎉',nextReview:'Próximo repaso: {d}',phases:'Fases',
+noWordsTitle:'Aún no hay palabras',noWordsText:'Añade pares de palabras en la pestaña Palabras o sincroniza una hoja de Google en Ajustes.',addWords:'Añadir palabras',
+sessDone:'Sesión completada',sessText:'{n} respuestas en esta sesión. No queda nada en la cola.',done:'Hecho',back:'‹ Atrás',left:'{n} restantes',phaseN:'Fase {n}',edit:'Editar',
+typeHint:'Escribe la traducción al {l}…',check:'COMPROBAR',youTyped:'Escribiste:',nothing:'(nada)',exact:'✓ coincidencia exacta',wrong:'MAL',right:'BIEN',
+fxUp:'✓ Fase {a} → {b}',fxLearned:'🏆 ¡Aprendida! Terminada para siempre',fxDown:'✗ De vuelta a la fase 1',
+editTitle:'Editar par de palabras',exLabel:'Frase de ejemplo / info',del:'Eliminar',cancel:'Cancelar',save:'Guardar',restart:'Aprender de nuevo',bothReq:'Ambas palabras son obligatorias',confirmDel:'¿Eliminar este par de palabras?',
+addTitle:'Añadir par de palabras',add:'Añadir',exOpt:'Frase de ejemplo / info (opcional)',search:'Buscar…',nWords:'{n} palabras',more:'…y {n} más (usa la búsqueda)',already:'Ya está en tu lista',added:'Añadida ✓',
+select:'Seleccionar',selectAll:'Todas',nSel:'{n} seleccionadas',moveUp:'Fase +1',moveDown:'Fase −1',moveTo:'Mover a…',confirmBulkDel:'¿Eliminar {n} palabras definitivamente?',moved:'{n} palabras movidas',moveToTitle:'Mover {n} palabras a…',
+mLearned:'Aprendidas',
+sMsgStreak:'🔥 ¡Racha de {n} días – mantenla viva hoy!',sMsgUp:'Has subido {n} palabras de fase en los últimos 7 días.',sMsgLearned:'{n} palabras totalmente aprendidas. 🏆',sMsgToday:'{n} repasos hoy – ¡buen comienzo!',sMsgStart:'Empieza hoy una sesión corta – 5 minutos bastan.',sMsgEmpty:'Añade tus primeras palabras para ver tu progreso.',
+kTotal:'Palabras totales',kMastery:'Nivel de dominio',kStreak:'Racha de días',kAcc:'Precisión (30 días)',best:'récord {n}',wpp:'Palabras por fase',activity:'Actividad',r7:'7 días',r30:'30 días',r12:'12 meses',legR:'bien',legW:'mal',growth:'Evolución',th7:'7 d vs ant.',thM:'MoM',thY:'YoY',rowUp:'Subidas de fase',rowRight:'Respuestas correctas',rowNew:'Palabras nuevas',vs:'vs',isNew:'nuevo',heat:'Últimas 15 semanas',
+uiLang:'Idioma de la app',languages:'Idiomas de estudio',tapToSwitch:'Toca un idioma para activarlo.',shownIn:'mostrado en',learnPh:'Aprender (inglés)',shownPh:'Mostrado en (alemán)',addLangBtn:'+ Añadir idioma',confirmDelLang:'¿Eliminar este idioma y todas sus palabras?',
+gTitle:'Sincronización con Google Sheets – {l}',gInfo:'Las filas nuevas de la hoja se importan automáticamente (al abrir la app y con «Sincronizar ahora»).',clientId:'ID de cliente OAuth de Google',openSheet:'Abrir hoja vinculada ↗',syncNow:'Sincronizar ahora',createTpl:'Crear hoja plantilla en Google Drive',chooseSheet:'Elegir hoja existente de Drive',gCols:'Las hojas existentes deben usar A = {a}, B = {b}, C = ejemplo, D = estado (dejar vacío).',
+chooseTitle:'Elegir una hoja',pasteLink:'…o pega el enlace de una hoja',pick:'Elegir',noSheets:'No se encontraron hojas',
+learning:'Aprendizaje',batchSize:'Tamaño del lote de fase 1',reminder:'Recordatorio diario',notifyMe:'Avísame cuando haya palabras pendientes',time:'Hora',testNotif:'Enviar notificación de prueba',notifNote:'Android puede retrasar los recordatorios en segundo plano. Abrir la app después de la hora fijada también activa el recordatorio de hoy.',
+permStatus:'Permiso: {s}',pGranted:'permitido',pDenied:'bloqueado',pDefault:'aún no solicitado',
+nHelpTitle:'Las notificaciones están bloqueadas',nHelpText:'Permítelas en Android: Ajustes → Aplicaciones → Trainer 6 (o Chrome) → Notificaciones → Permitir. Si usas la web en Chrome: ⋮ → Configuración → Configuración del sitio → Notificaciones → permitir este sitio. Luego vuelve y pulsa de nuevo el botón de prueba.',
+backup:'Copia de seguridad',exp:'Exportar JSON',imp:'Importar JSON',
+tStorage:'¡Almacenamiento lleno o bloqueado!',tImported:'Importado',tBad:'Archivo de copia no válido',tReplace:'¿Reemplazar TODOS los datos actuales con esta copia?',tNoNotif:'Notificaciones no compatibles',tCreated:'Hoja creada en tu Drive',tSync:'Sincronizando…',tNew:'{n} palabras nuevas importadas',tUp:'Todo al día',tAuto:'{n} palabras importadas de la hoja',
+eClient:'Introduce primero tu ID de cliente OAuth de Google',eOffline:'No se puede conectar con Google (¿sin conexión?)',eSign:'Error al iniciar sesión',
+shHdr:'Frase de ejemplo / info',shStatus:'Estado – no editar',shProt1:'Encabezado – no editar',shProt2:'Gestionado por la app – no editar',
+nTitle:'Hora de practicar 📚',nBody:'Tienes {n} palabras esperando.',nTest:'Prueba: las notificaciones funcionan.'}
+};
+const LOC={en:'en-GB',de:'de-DE',es:'es-ES'};
+const guessUi=()=>{const l=(navigator.language||'en').slice(0,2);return I18N[l]?l:'en'};
+const ui=()=>(S.settings&&I18N[S.settings.ui])?S.settings.ui:'en';
+const t=(k,v={})=>String(I18N[ui()][k]??I18N.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+
+/* ===== Icons ===== */
+const svg=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={learn:svg('<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>'),words:svg('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),stats:svg('<path d="M18 20V10M12 20V4M6 20v-6"/>'),menu:svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),close:svg('<path d="M6 6l12 12M18 6L6 18"/>')};
+
+/* ===== Core data ===== */
+const LS='phasevocab.v1', DAY=86400000, WAIT=[0,0,1,3,9,29,90], FOREVER=9e15;
+const PC=['','var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)','var(--gold)'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function fresh(){return{langs:[],words:[],log:[],batches:{},active:null,settings:{ui:guessUi(),notify:false,notifyTime:'09:00',batch:30,clientId:'',gConnected:false}}}
+let S=(()=>{try{const r=JSON.parse(localStorage.getItem(LS));if(r)return Object.assign(fresh(),r)}catch(e){}return fresh()})();
+let _st;function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast(t('tStorage'))}clearTimeout(_st);_st=setTimeout(syncSummary,400)}
+const lang=()=>S.langs.find(l=>l.id===S.active)||S.langs[0];
+const byId=id=>S.words.find(w=>w.id===id);
+const dk=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dueAt(phase,from=Date.now()){if(phase<=1)return 0;const d=new Date(from);d.setHours(0,0,0,0);d.setDate(d.getDate()+WAIT[phase]);return d.getTime()}
+const norm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();
+const stage=w=>w.done?7:w.phase;                                   // 1..6, 7 = learned
+function setStage(w,p){if(p>=7){w.done=Date.now();w.phase=6;w.due=FOREVER}else{w.done=0;w.phase=p;w.due=dueAt(p)}}
+
+/* ===== Queue logic ===== */
+const pick=(a,lastId)=>{const p=a.length>1?a.filter(w=>w.id!==lastId):a;return p[Math.floor(Math.random()*p.length)]};
+function dueHigher(lid){const n=Date.now();return S.words.filter(w=>w.lang===lid&&!w.done&&w.phase>=2&&w.due<=n)}
+function nextCard(lid,lastId){
+  const hi=dueHigher(lid);
+  if(hi.length){const mx=Math.max(...hi.map(w=>w.phase));return pick(hi.filter(w=>w.phase===mx),lastId)}
+  const p1=S.words.filter(w=>w.lang===lid&&!w.done&&w.phase===1);if(!p1.length)return null;
+  let b=(S.batches[lid]||[]).filter(id=>p1.some(w=>w.id===id));
+  if(!b.length)b=p1.slice().sort((a,c)=>a.added-c.added).slice(0,S.settings.batch||30).map(w=>w.id);
+  S.batches[lid]=b;return pick(b.map(byId),lastId);
+}
+function counts(lid){const ws=S.words.filter(w=>w.lang===lid);const c=[0,0,0,0,0,0,0];let learned=0;ws.forEach(w=>w.done?learned++:c[w.phase]++);
+  const hi=dueHigher(lid).length,p1=c[1];return{total:ws.length,c,learned,hi,p1,due:hi+p1}}
+function dueTotal(){return S.langs.reduce((a,l)=>a+counts(l.id).due,0)}
+function applyAnswer(w,ok){
+  const from=w.phase;let to;
+  if(ok&&from===6){to=7;w.done=Date.now();w.due=FOREVER}
+  else{to=ok?from+1:1;w.phase=to;w.due=dueAt(to)}
+  S.log.push({t:Date.now(),w:w.id,l:w.lang,f:from,p:to,ok:ok?1:0});
+  if(!ok){const b=S.batches[w.lang]||(S.batches[w.lang]=[]);if(!b.includes(w.id))b.push(w.id)}
+  return{from,to};
+}
+
+/* ===== UI shell ===== */
+let tab='learn',prevTab='learn';
+const TABS=[['learn','tab_learn'],['words','tab_words'],['stats','tab_stats']];
+function setTab(x){tab=x;if(x!=='words')selMode=false;L.active=false;render()}
+function toggleSettings(){if(tab==='set'){tab=prevTab}else{prevTab=tab;tab='set';L.active=false}render()}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2800)}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+function setLang(id){S.active=id;L.active=false;SEL.clear();save();render()}
+function setUi(v){S.settings.ui=v;save();render()}
+const ctxPill=()=>{const l=lang();return l?`<div class="ctx" onclick="toggleSettings()">${esc(l.learn)} <span class="mut">← ${esc(l.native)}</span></div>`:''};
+function render(){
+  document.documentElement.lang=ui();
+  $('#menuBtn').innerHTML=tab==='set'?IC.close:IC.menu;
+  $('#tabs').innerHTML=TABS.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="setTab('${x[0]}')">${IC[x[0]]}${t(x[1])}</button>`).join('');
+  const v=$('#view');
+  if(!S.langs.length&&tab!=='set'){v.innerHTML=onboarding();return}
+  v.innerHTML={learn:vLearn,words:vWords,stats:vStats,set:vSettings}[tab]();
+  if(tab==='words'){renderList();renderBar()}
+  if(tab==='learn'&&L.active&&L.stage==='ask')setTimeout(()=>$('#ans')?.focus(),50);
+}
+function onboarding(){return`<div class="card"><h2>${t('wel_title')}</h2><p class="mut">${t('wel_text')}</p>
+<label>${t('wel_learn')}</label><input id="nl" placeholder="English"><label>${t('wel_native')}</label><input id="nn" placeholder="Deutsch">
+<button class="btn primary block" onclick="addLang()">${t('create')}</button></div>`}
+function addLang(){const a=$('#nl').value.trim(),b=$('#nn').value.trim();if(!a||!b)return toast(t('fillBoth'));
+  const l={id:uid(),learn:a,native:b};S.langs.push(l);S.active=l.id;save();tab='learn';render()}
+
+/* ===== Learn mode ===== */
+const L={active:false,cur:null,stage:'ask',typed:'',last:null,done:0};
+function startLearn(){L.active=true;L.done=0;L.last=null;L.cur=nextCard(lang().id);L.stage='ask';L.typed='';render()}
+function vLearn(){
+  const lg=lang(),c=counts(lg.id);
+  if(!L.active){
+    if(!c.total)return`${ctxPill()}<div class="card"><h2>${t('noWordsTitle')}</h2><p class="mut">${t('noWordsText')}</p><button class="btn primary block" onclick="setTab('words')">${t('addWords')}</button></div>`;
+    const nxt=S.words.filter(w=>w.lang===lg.id&&!w.done&&w.phase>1&&w.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
+    return`${ctxPill()}<div class="card hero"><div class="mut">${t('dueNow')}</div><div class="big">${c.due}</div>
+    <p class="mut">${t('phase1info',{a:c.p1,b:c.hi})}</p>
+    <button class="btn block" ${c.due?'':'disabled'} onclick="startLearn()">${c.due?t('start'):t('allDone')}</button></div>
+    ${nxt?`<p class="mut" style="text-align:center">${t('nextReview',{d:new Date(nxt.due).toLocaleDateString(LOC[ui()],{weekday:'long',day:'numeric',month:'short'})})}</p>`:''}
+    <div class="card"><h3>${t('phases')}</h3>${phaseBars(c)}</div>`;
+  }
+  const w=L.cur;
+  if(!w)return`<div class="card" style="text-align:center"><div class="big">🎉</div><h2>${t('sessDone')}</h2><p class="mut">${t('sessText',{n:L.done})}</p><button class="btn primary block" onclick="L.active=false;render()">${t('done')}</button></div>`;
+  const ph=[1,2,3,4,5,6].map(i=>`<i style="${i<=w.phase?'background:'+PC[i]:''}"></i>`).join('');
+  const match=L.stage==='result'&&norm(L.typed)===norm(w.answer);
+  return`<div class="bar"><button class="ghost" onclick="L.active=false;render()">${t('back')}</button><span class="mut">${t('left',{n:c.due})} · ${t('phaseN',{n:w.phase})}</span><button class="ghost" onclick="editWord('${w.id}',()=>{})">✎ ${t('edit')}</button></div>
+  <div class="phases">${ph}</div>
+  <div class="card slide" id="cardbox"><label>${esc(lg.native)}</label><div class="term">${esc(w.term)}</div>
+  ${L.stage==='ask'?`<input id="ans" placeholder="${esc(t('typeHint',{l:lg.learn}))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkAns()" value="${esc(L.typed)}">
+    <button class="check" onclick="checkAns()">${t('check')}</button>`
+  :`<label>${esc(lg.learn)}</label><div class="ans">${esc(w.answer)}</div>
+    <div class="typed"><span class="mut">${t('youTyped')}</span> ${esc(L.typed)||`<i class="mut">${t('nothing')}</i>`} ${match?`<b class="up">${t('exact')}</b>`:''}</div>
+    ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
+    <div class="rw"><button class="wrong" ${match?'disabled':''} onclick="ans(false)">${t('wrong')}</button><button class="right" onclick="ans(true)">${t('right')}</button></div>`}</div>`;
+}
+function checkAns(){L.typed=$('#ans').value;L.stage='result';render()}
+function ans(ok){
+  const w=L.cur;if(!w)return;const r=applyAnswer(w,ok);save();L.done++;L.last=w.id;
+  fx(ok,r.from,r.to);
+  L.cur=nextCard(lang().id,w.id);L.stage='ask';L.typed='';render();
+}
+function fx(ok,from,to){
+  const f=$('#fx');f.innerHTML='';const p=document.createElement('div');
+  if(ok){const learned=to===7;p.className='pop '+(learned?'gold':'good');p.textContent=learned?t('fxLearned'):t('fxUp',{a:from,b:to});
+    (learned?['#fde047','#fff','#fb923c','#f59e0b','#fef3c7']:['#fde047','#fff','#86efac','#f9a8d4','#93c5fd']).forEach(c=>{for(let i=0;i<(learned?8:5);i++){const s=document.createElement('span');s.className='spark';const a=Math.random()*6.28,d=50+Math.random()*80;
+      s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;background:${c};animation-delay:${.1+Math.random()*.15}s`;p.appendChild(s)}});
+  }else{p.className='pop bad';p.textContent=t('fxDown')}
+  f.appendChild(p);setTimeout(()=>{if(f.firstChild===p)f.innerHTML=''},ok?2300:1100);
+  if(navigator.vibrate)navigator.vibrate(ok?15:[30,40,30]);
+}
+function phaseBars(cn){const all=[...cn.c.slice(1),cn.learned],mx=Math.max(1,...all);
+  return all.map((n,i)=>{const p=i+1;return`<div class="row" style="margin:8px 0"><span class="chip" style="background:${PC[p]};flex:0 0 88px;text-align:center">${p===7?t('mLearned'):t('phaseN',{n:p})}</span><div style="flex:1;background:var(--bg);border-radius:8px;height:14px"><div style="width:${n/mx*100}%;height:100%;background:${PC[p]};border-radius:8px"></div></div><b style="flex:0 0 40px;text-align:right">${n}</b></div>`}).join('')}
+
+/* ===== Edit ===== */
+let editCb=null;
+function editWord(id,cb){const w=byId(id),lg=S.langs.find(l=>l.id===w.lang);editCb=cb;
+  openModal(`<h3>${t('editTitle')}</h3><label>${esc(lg.native)}</label><input id="e1" value="${esc(w.term)}"><label>${esc(lg.learn)}</label><input id="e2" value="${esc(w.answer)}"><label>${t('exLabel')}</label><textarea id="e3">${esc(w.note)}</textarea>
+  ${w.done?`<button class="btn block" style="margin-bottom:10px" onclick="restartWord('${id}')">↺ ${t('restart')}</button>`:''}
+  <div class="row"><button class="btn danger" onclick="delWord('${id}')">${t('del')}</button><button class="btn" onclick="closeModal()">${t('cancel')}</button><button class="btn dark" onclick="saveEdit('${id}')">${t('save')}</button></div>`)}
+function saveEdit(id){const w=byId(id),a=$('#e1').value.trim(),b=$('#e2').value.trim();if(!a||!b)return toast(t('bothReq'));
+  w.term=a;w.answer=b;w.note=$('#e3').value.trim();save();closeModal();editCb&&editCb();render()}
+function restartWord(id){setStage(byId(id),1);save();closeModal();render()}
+function delWord(id){if(!confirm(t('confirmDel')))return;S.words=S.words.filter(w=>w.id!==id);SEL.delete(id);save();closeModal();
+  if(L.cur&&L.cur.id===id){L.cur=nextCard(lang().id);L.stage='ask';L.typed=''}render()}
+
+/* ===== Words (with bulk select) ===== */
+let q='',addOpen=false,selMode=false;const SEL=new Set();
+const filtered=()=>{const lg=lang();return S.words.filter(w=>w.lang===lg.id&&(!q||(w.term+w.answer+w.note).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b.added-a.added)};
+function vWords(){
+  const lg=lang(),total=S.words.filter(w=>w.lang===lg.id).length;
+  return`${ctxPill()}<div class="card"><div class="row"><h3 style="margin:0">${t('addTitle')}</h3><button class="icon-btn" style="flex:0 0 42px;margin-left:auto" onclick="addOpen=!addOpen;render()">${addOpen?IC.close:'<span style="font-size:24px;line-height:1">+</span>'}</button></div>
+  ${addOpen?`<div style="margin-top:12px"><label>${esc(lg.native)}</label><input id="a1" autocapitalize="off"><label>${esc(lg.learn)}</label><input id="a2" autocapitalize="off"><label>${t('exOpt')}</label><textarea id="a3"></textarea>
+  <button class="btn primary block" onclick="addWord()">${t('add')}</button></div>`:''}</div>
+  <div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">${t('nWords',{n:total})}</h3><button class="btn" style="flex:0 0 auto;margin-left:auto;padding:9px 16px" onclick="toggleSel()">${selMode?t('cancel'):t('select')}</button></div>
+  <input placeholder="${esc(t('search'))}" value="${esc(q)}" oninput="q=this.value;renderList();renderBar()"><div id="wl"></div></div><div id="selbar"></div>`}
+function toggleSel(){selMode=!selMode;SEL.clear();render()}
+function listHtml(f){return f.slice(0,200).map(w=>`<div class="w" onclick="rowTap('${w.id}')">${selMode?`<span class="cb ${SEL.has(w.id)?'on':''}">${SEL.has(w.id)?'✓':''}</span>`:''}<div class="t"><b>${esc(w.term)}</b> – ${esc(w.answer)}${w.note?`<small>${esc(w.note)}</small>`:''}</div><span class="chip" style="background:${PC[stage(w)]}">${w.done?'✓':'P'+w.phase}</span></div>`).join('')+(f.length>200?`<p class="mut">${t('more',{n:f.length-200})}</p>`:'')}
+function renderList(){const e=$('#wl');if(e)e.innerHTML=listHtml(filtered())}
+function renderBar(){const e=$('#selbar');if(!e)return;
+  e.innerHTML=selMode?`<div class="selbar"><b>${t('nSel',{n:SEL.size})}</b><button onclick="selAll()">${t('selectAll')}</button><button onclick="bulkMove(1)" ${SEL.size?'':'disabled'}>▲ ${t('moveUp')}</button><button onclick="bulkMove(-1)" ${SEL.size?'':'disabled'}>▼ ${t('moveDown')}</button><button onclick="bulkTo()" ${SEL.size?'':'disabled'}>${t('moveTo')}</button><button class="del" onclick="bulkDel()" ${SEL.size?'':'disabled'}>${t('del')}</button></div>`:''}
+function rowTap(id){if(!selMode)return editWord(id,()=>{});SEL.has(id)?SEL.delete(id):SEL.add(id);renderList();renderBar()}
+function selAll(){const f=filtered();if(f.every(w=>SEL.has(w.id)))SEL.clear();else f.forEach(w=>SEL.add(w.id));renderList();renderBar()}
+const selWords=()=>S.words.filter(w=>SEL.has(w.id));
+function bulkMove(d){const ws=selWords();ws.forEach(w=>setStage(w,Math.max(1,Math.min(7,stage(w)+d))));save();toast(t('moved',{n:ws.length}));render()}
+function bulkTo(){openModal(`<h3>${t('moveToTitle',{n:SEL.size})}</h3><div class="phsel">${[1,2,3,4,5,6,7].map(p=>`<button class="btn" style="border-left:6px solid ${PC[p]}" onclick="bulkSet(${p})">${p===7?t('mLearned'):t('phaseN',{n:p})}</button>`).join('')}</div>`)}
+function bulkSet(p){const ws=selWords();ws.forEach(w=>setStage(w,p));save();closeModal();toast(t('moved',{n:ws.length}));render()}
+function bulkDel(){const n=SEL.size;if(!n||!confirm(t('confirmBulkDel',{n})))return;S.words=S.words.filter(w=>!SEL.has(w.id));SEL.clear();save();render()}
+function addRaw(lid,a,b,n){const dup=S.words.some(w=>w.lang===lid&&norm(w.term)===norm(a)&&norm(w.answer)===norm(b));if(dup)return false;
+  S.words.push({id:uid(),lang:lid,term:a,answer:b,note:n||'',phase:1,due:0,added:Date.now()});return true}
+function addWord(){const a=$('#a1').value.trim(),b=$('#a2').value.trim();if(!a||!b)return toast(t('bothReq'));
+  if(!addRaw(lang().id,a,b,$('#a3').value.trim()))return toast(t('already'));save();toast(t('added'));render();setTimeout(()=>$('#a1')?.focus(),50)}
+
+/* ===== Statistics ===== */
+let range='week';
+function agg(lid){const day={},mon={},yr={},O=()=>({c:0,w:0,u:0,a:0});
+  const add=(tm,f)=>{const k=dk(tm);[[day,k],[mon,k.slice(0,7)],[yr,k.slice(0,4)]].forEach(([m,key])=>f(m[key]||(m[key]=O())))};
+  S.log.filter(l=>l.l===lid).forEach(l=>add(l.t,o=>{l.ok?o.c++:o.w++;if(l.p>l.f)o.u++}));
+  S.words.filter(w=>w.lang===lid).forEach(w=>add(w.added,o=>o.a++));return{day,mon,yr}}
+const gv=(m,k,p)=>(m[k]&&m[k][p])||0;
+function sumDays(day,from,n,p){let s=0;for(let i=0;i<n;i++){const d=new Date(from);d.setDate(d.getDate()-i);s+=gv(day,dk(d),p)}return s}
+function delta(a,b){if(!b)return a?`<span class="up">${t('isNew')}</span>`:'–';const p=Math.round((a-b)/b*100);return`<span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${p}%</span>`}
+function stackChart(labels,series,colors){const W=320,H=150,n=labels.length,bw=W/n;const mx=Math.max(1,...labels.map((_,i)=>series.reduce((a,s)=>a+s[i],0)));
+  let g='';labels.forEach((lb,i)=>{let y=H;series.forEach((s,k)=>{const h=s[i]/mx*(H-8);y-=h;if(h>0)g+=`<rect x="${i*bw+bw*.12}" y="${y}" width="${bw*.76}" height="${h}" rx="3" fill="${colors[k]}"/>`});
+    if(n<=12||i%Math.ceil(n/10)===0)g+=`<text x="${i*bw+bw/2}" y="${H+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${lb}</text>`});
+  return`<svg viewBox="0 0 ${W} ${H+20}" width="100%">${g}</svg>`}
+function vStats(){
+  const lg=lang(),c=counts(lg.id),A=agg(lg.id),now=new Date(),LC=LOC[ui()];
+  const lgs=S.log.filter(l=>l.l===lg.id);
+  const hasDay=k=>(gv(A.day,k,'c')+gv(A.day,k,'w'))>0;let streak=0,d=new Date();if(!hasDay(dk(d)))d.setDate(d.getDate()-1);while(hasDay(dk(d))){streak++;d.setDate(d.getDate()-1)}
+  const keys=Object.keys(A.day).sort();let best=0,run=0,prev=null;keys.forEach(k=>{const tm=Date.parse(k+'T12:00:00');run=prev&&Math.round((tm-prev)/DAY)===1?run+1:1;prev=tm;best=Math.max(best,run)});
+  const today=gv(A.day,dk(now),'c')+gv(A.day,dk(now),'w');
+  const mastery=c.total?Math.round(S.words.filter(w=>w.lang===lg.id).reduce((a,w)=>a+(w.done?1:(w.phase-1)/5),0)/c.total*100):0;
+  const last30=lgs.filter(l=>l.t>Date.now()-30*DAY),acc=last30.length?Math.round(last30.filter(l=>l.ok).length/last30.length*100):0;
+  const wk=sumDays(A.day,now,7,'u');
+  let labels=[],ser=[[],[]];
+  if(range==='year'){for(let i=11;i>=0;i--){const m=new Date(now.getFullYear(),now.getMonth()-i,1),k=dk(m).slice(0,7);labels.push(m.toLocaleDateString(LC,{month:'short'}));ser[0].push(gv(A.mon,k,'c'));ser[1].push(gv(A.mon,k,'w'))}}
+  else{const n=range==='week'?7:30;for(let i=n-1;i>=0;i--){const m=new Date(now);m.setDate(m.getDate()-i);const k=dk(m);labels.push(range==='week'?m.toLocaleDateString(LC,{weekday:'short'}):m.getDate());ser[0].push(gv(A.day,k,'c'));ser[1].push(gv(A.day,k,'w'))}}
+  const mon=new Date(now);mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)-14*7);let hm='';
+  for(let wi=0;wi<15;wi++)for(let di=0;di<7;di++){const x=new Date(mon);x.setDate(x.getDate()+wi*7+di);if(x>now)continue;const n=gv(A.day,dk(x),'c')+gv(A.day,dk(x),'w');
+    const o=n===0?0:n<10?.3:n<25?.55:n<50?.8:1;hm+=`<rect x="${wi*15}" y="${di*15}" width="12" height="12" rx="3" fill="${o?'var(--acc)':'var(--line)'}" opacity="${o||1}"><title>${dk(x)}: ${n}</title></rect>`}
+  const msgs=[];if(streak>=2)msgs.push(t('sMsgStreak',{n:streak}));if(wk>0)msgs.push(t('sMsgUp',{n:wk}));if(c.learned)msgs.push(t('sMsgLearned',{n:c.learned}));
+  if(c.total&&!msgs.length)msgs.push(today?t('sMsgToday',{n:today}):t('sMsgStart'));if(!c.total)msgs.push(t('sMsgEmpty'));
+  const msg=msgs[Math.floor(Date.now()/DAY)%msgs.length];
+  const yy=now.getFullYear(),lm=new Date(now.getFullYear(),now.getMonth()-1,1),cm=dk(now).slice(0,7),pm=dk(lm).slice(0,7),w7=new Date(now-7*DAY);
+  const row=(n,p)=>{const a=[sumDays(A.day,now,7,p),sumDays(A.day,w7,7,p)],b=[gv(A.mon,cm,p),gv(A.mon,pm,p)],y=[gv(A.yr,''+yy,p),gv(A.yr,''+(yy-1),p)];
+    return`<tr><td>${n}</td>${[a,b,y].map(v=>`<td>${v[0]} <small class="mut">${t('vs')} ${v[1]}</small><br>${delta(v[0],v[1])}</td>`).join('')}</tr>`};
+  return`${ctxPill()}<div class="card hero"><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">${msg}</div></div>
+  <div class="grid"><div class="kpi"><b>${c.total}</b><span>${t('kTotal')}</span></div><div class="kpi"><b>${mastery}%</b><span>${t('kMastery')}</span></div><div class="kpi"><b>${streak}${best>streak?` <small class="mut" style="font-size:12px">${t('best',{n:best})}</small>`:''}</b><span>${t('kStreak')}</span></div><div class="kpi"><b>${acc}%</b><span>${t('kAcc')}</span></div></div>
+  <div class="card"><h3>${t('wpp')}</h3>${phaseBars(c)}</div>
+  <div class="card"><h3>${t('activity')}</h3><div class="seg">${[['week','r7'],['month','r30'],['year','r12']].map(r=>`<button class="${range===r[0]?'on':''}" onclick="range='${r[0]}';render()">${t(r[1])}</button>`).join('')}</div>
+  ${stackChart(labels,ser,['var(--green)','var(--red)'])}<p class="mut"><span class="up">■</span> ${t('legR')} &nbsp; <span class="dn">■</span> ${t('legW')}</p></div>
+  <div class="card"><h3>${t('growth')}</h3><table><tr><th></th><th>${t('th7')}</th><th>${t('thM')}</th><th>${t('thY')}</th></tr>${row(t('rowUp'),'u')}${row(t('rowRight'),'c')}${row(t('rowNew'),'a')}</table></div>
+  <div class="card"><h3>${t('heat')}</h3><svg viewBox="0 0 ${15*15} ${7*15}" width="100%">${hm}</svg></div>`}
+
+/* ===== Settings ===== */
+const permLabel=()=>{const p=('Notification' in window)?Notification.permission:'denied';return t({granted:'pGranted',denied:'pDenied'}[p]||'pDefault')};
+function vSettings(){
+  const lg=lang(),st=S.settings;
+  return`<h1>${t('tab_set')}</h1>${S.langs.length?'':onboarding()}
+  <div class="card"><h3>${t('uiLang')}</h3><select onchange="setUi(this.value)" style="margin-bottom:0">${[['en','English'],['de','Deutsch'],['es','Español']].map(o=>`<option value="${o[0]}" ${ui()===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+  <div class="card"><h3>${t('languages')}</h3><p class="mut" style="margin-top:-6px">${t('tapToSwitch')}</p>${S.langs.map(l=>`<div class="w" onclick="setLang('${l.id}')"><span class="cb ${l.id===lg?.id?'on':''}">${l.id===lg?.id?'✓':''}</span><div class="t"><b>${esc(l.learn)}</b> <span class="mut">${t('shownIn')} ${esc(l.native)} · ${S.words.filter(w=>w.lang===l.id).length}</span></div><button class="ghost" style="color:var(--red)" onclick="event.stopPropagation();delLang('${l.id}')">${t('del')}</button></div>`).join('')}
+  <div class="row" style="margin-top:12px"><input id="nl" placeholder="${esc(t('learnPh'))}"><input id="nn" placeholder="${esc(t('shownPh'))}"></div><button class="btn block" onclick="addLang()">${t('addLangBtn')}</button></div>
+  ${lg?`<div class="card"><h3>${t('gTitle',{l:esc(lg.learn)})}</h3>
+  <p class="mut">${t('gInfo')}</p>
+  <label>${t('clientId')}</label><input id="cid" value="${esc(st.clientId)}" placeholder="123…apps.googleusercontent.com" onchange="S.settings.clientId=this.value.trim();save()">
+  ${lg.sheetId?`<p><a href="https://docs.google.com/spreadsheets/d/${lg.sheetId}" target="_blank" style="color:var(--acc);font-weight:600">${t('openSheet')}</a></p><button class="btn dark block" onclick="syncNow()">${t('syncNow')}</button><div style="height:8px"></div>`:''}
+  <button class="btn block" onclick="createTemplate()">${t('createTpl')}</button><div style="height:8px"></div>
+  <button class="btn block" onclick="chooseSheet()">${t('chooseSheet')}</button>
+  <p class="mut">${t('gCols',{a:esc(lg.native),b:esc(lg.learn)})}</p></div>`:''}
+  <div class="card"><h3>${t('learning')}</h3><label>${t('batchSize')}</label><input type="number" min="5" max="100" value="${st.batch}" onchange="S.settings.batch=Math.max(5,+this.value||30);save()" style="margin-bottom:0"></div>
+  <div class="card"><h3>${t('reminder')}</h3><label class="row" style="font-size:15px;color:var(--text);font-weight:500"><span>${t('notifyMe')}</span><input type="checkbox" style="flex:0 0 24px;width:24px;height:24px;margin:0" ${st.notify?'checked':''} onchange="toggleNotify(this.checked)"></label>
+  <label style="display:block;margin-top:12px">${t('time')}</label><input type="time" value="${st.notifyTime}" onchange="S.settings.notifyTime=this.value;save()">
+  <button class="btn block" onclick="testNotif()">${t('testNotif')}</button>
+  <p class="mut">${t('permStatus',{s:permLabel()})}<br>${t('notifNote')}</p></div>
+  <div class="card"><h3>${t('backup')}</h3><div class="row"><button class="btn" onclick="exportData()">${t('exp')}</button><button class="btn" onclick="$('#imp').click()">${t('imp')}</button></div><input id="imp" type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></div>`}
+function delLang(id){if(!confirm(t('confirmDelLang')))return;S.langs=S.langs.filter(l=>l.id!==id);S.words=S.words.filter(w=>w.lang!==id);S.log=S.log.filter(l=>l.l!==id);if(S.active===id)S.active=S.langs[0]?.id||null;save();render()}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`trainer6-${dk(Date.now())}.json`;a.click()}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.words||!d.langs)throw 0;if(!confirm(t('tReplace')))return;S=Object.assign(fresh(),d);save();render();toast(t('tImported'))}catch(e){toast(t('tBad'))}};r.readAsText(f)}
+
+/* ===== Google Sheets ===== */
+const SCOPES='https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.metadata.readonly';
+let tok=null,tokExp=0;
+function gis(){return new Promise((res,rej)=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error(t('eOffline')));document.head.appendChild(s)})}
+async function getToken(){if(tok&&Date.now()<tokExp-60000)return tok;if(!S.settings.clientId)throw new Error(t('eClient'));await gis();
+  return new Promise((res,rej)=>google.accounts.oauth2.initTokenClient({client_id:S.settings.clientId,scope:SCOPES,
+    callback:r=>{if(r.error)return rej(new Error(r.error_description||r.error));tok=r.access_token;tokExp=Date.now()+r.expires_in*1000;S.settings.gConnected=true;save();res(tok)},
+    error_callback:e=>rej(new Error(e.type||t('eSign')))}).requestAccessToken({prompt:S.settings.gConnected?'':'consent'}))}
+async function g(url,opt={}){const k=await getToken();const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+k,'Content-Type':'application/json'}});
+  if(!r.ok)throw new Error('Google '+r.status+': '+(await r.text()).slice(0,160));return r.json()}
+const SH='https://sheets.googleapis.com/v4/spreadsheets';
+async function createTemplate(){const lg=lang();try{
+  const H=(x,bg)=>({userEnteredValue:{stringValue:x},userEnteredFormat:{backgroundColor:bg,textFormat:{bold:true,foregroundColor:{red:1,green:1,blue:1}}}});
+  const bl={red:1,green:.22,blue:.36},gr={red:.45,green:.45,blue:.5};
+  const r=await g(SH,{method:'POST',body:JSON.stringify({properties:{title:`Vocabulary – ${lg.learn} (${lg.native})`},sheets:[{properties:{title:'Vocabulary',gridProperties:{rowCount:3000,columnCount:4,frozenRowCount:1}},
+    data:[{startRow:0,startColumn:0,rowData:[{values:[H(lg.native,bl),H(lg.learn,bl),H(t('shHdr'),bl),H(t('shStatus'),gr)]}]}]}]})});
+  const sid=r.sheets[0].properties.sheetId,dim=(a,b,px)=>({updateDimensionProperties:{range:{sheetId:sid,dimension:'COLUMNS',startIndex:a,endIndex:b},properties:{pixelSize:px},fields:'pixelSize'}});
+  await g(`${SH}/${r.spreadsheetId}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[
+    {addProtectedRange:{protectedRange:{range:{sheetId:sid,startRowIndex:0,endRowIndex:1},description:t('shProt1'),warningOnly:true}}},
+    {addProtectedRange:{protectedRange:{range:{sheetId:sid,startRowIndex:1,startColumnIndex:3,endColumnIndex:4},description:t('shProt2'),warningOnly:true}}},
+    {repeatCell:{range:{sheetId:sid,startRowIndex:1,startColumnIndex:3,endColumnIndex:4},cell:{userEnteredFormat:{backgroundColor:{red:.9,green:.9,blue:.9},textFormat:{foregroundColor:{red:.4,green:.4,blue:.4}}}},fields:'userEnteredFormat(backgroundColor,textFormat)'}},
+    dim(0,2,220),dim(2,3,430),dim(3,4,180)]})});
+  lg.sheetId=r.spreadsheetId;lg.sheetTab='Vocabulary';save();render();toast(t('tCreated'));
+  window.open('https://docs.google.com/spreadsheets/d/'+r.spreadsheetId,'_blank')}catch(e){toast(e.message)}}
+async function chooseSheet(){try{const r=await g('https://www.googleapis.com/drive/v3/files?pageSize=50&orderBy=modifiedTime%20desc&fields=files(id,name)&q='+encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and trashed=false"));
+  openModal(`<h3>${t('chooseTitle')}</h3>${r.files.map(f=>`<div class="w" onclick="linkSheet('${f.id}')"><b>${esc(f.name)}</b><span class="mut">${t('pick')}</span></div>`).join('')||`<p class="mut">${t('noSheets')}</p>`}<label style="display:block;margin-top:12px">${t('pasteLink')}</label><input id="surl" placeholder="https://docs.google.com/spreadsheets/d/…" onchange="linkSheet(this.value)">`)}catch(e){toast(e.message)}}
+async function linkSheet(v){const m=String(v).match(/\/d\/([\w-]+)/),id=m?m[1]:String(v).trim();try{const r=await g(`${SH}/${id}?fields=sheets.properties.title`);
+  const lg=lang();lg.sheetId=id;lg.sheetTab=r.sheets[0].properties.title;save();closeModal();render();await syncNow()}catch(e){toast(e.message)}}
+async function syncSheet(lg){const tab=lg.sheetTab||'Vocabulary',rng=encodeURIComponent(tab+'!A2:D5000');const d=await g(`${SH}/${lg.sheetId}/values/${rng}`);
+  const rows=d.values||[];let n=0;const D=rows.map(r=>{const a=(r[0]||'').trim(),b=(r[1]||'').trim(),st=(r[3]||'').trim();if(st||!a||!b)return[st];
+    if(addRaw(lg.id,a,b,(r[2]||'').trim()))n++;return['imported '+dk(Date.now())]});
+  if(D.some((x,i)=>x[0]!==((rows[i]||[])[3]||''))){await g(`${SH}/${lg.sheetId}/values/${encodeURIComponent(tab+'!D2:D'+(rows.length+1))}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:D})})}
+  if(n)save();return n}
+async function syncNow(){const lg=lang();if(!lg.sheetId)return;toast(t('tSync'));try{const n=await syncSheet(lg);toast(n?t('tNew',{n}):t('tUp'));render()}catch(e){toast(e.message)}}
+async function autoSync(){if(!S.settings.gConnected)return;for(const lg of S.langs.filter(l=>l.sheetId)){try{const n=await syncSheet(lg);if(n){toast(t('tAuto',{n}));render()}}catch(e){}}}
+
+/* ===== Notifications ===== */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('phasevocab-meta',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function kvSet(k,v){const d=await idb();return new Promise(res=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res})}
+async function kvGet(k){const d=await idb();return new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result)})}
+async function syncSummary(){try{await kvSet('summary',{p1:S.words.filter(w=>!w.done&&w.phase===1).length,dues:S.words.filter(w=>!w.done&&w.phase>1).map(w=>w.due),notify:S.settings.notify,time:S.settings.notifyTime,title:t('nTitle'),body:t('nBody')});
+  if(navigator.setAppBadge){const n=dueTotal();n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+async function ensurePerm(){                                   // asks if never asked; shows help if blocked
+  if(!('Notification' in window)){toast(t('tNoNotif'));return false}
+  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
+  if(p==='granted')return true;
+  openModal(`<h3>${t('nHelpTitle')}</h3><p class="mut">${t('nHelpText')}</p><button class="btn dark block" onclick="closeModal()">${t('done')}</button>`);return false}
+async function testNotif(){if(await ensurePerm()){try{await maybeNotify(true);render()}catch(e){toast(e.message)}}else render()}
+async function toggleNotify(on){if(on){if(!await ensurePerm()){S.settings.notify=false;save();return render()}
+  try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.register('vocab-due',{minInterval:6*3600*1000})}catch(e){}}
+  S.settings.notify=on;save();render()}
+async function maybeNotify(force){if(!('Notification' in window)||Notification.permission!=='granted'||(!force&&!S.settings.notify))return;
+  const n=dueTotal();if(!n&&!force)return;const now=new Date(),[h,m]=S.settings.notifyTime.split(':').map(Number),at=new Date();at.setHours(h,m,0,0);
+  if(!force&&(now<at||(await kvGet('last'))===dk(now)))return;
+  const reg=await navigator.serviceWorker.ready;await reg.showNotification(t('nTitle'),{body:n?t('nBody',{n}):t('nTest'),icon:'icon-192.png',badge:'icon-192.png',tag:'daily'});
+  if(!force)await kvSet('last',dk(now))}
+
+/* ===== Boot ===== */
+if(!S.active&&S.langs[0])S.active=S.langs[0].id;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybeNotify();if(tab==='learn'&&!L.active)render()}});
+render();syncSummary();maybeNotify();autoSync();
+</script>
+</body>
+</html>
