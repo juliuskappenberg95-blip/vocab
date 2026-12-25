@@ -16,6 +16,16 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 header{display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--card)}
 .logo{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
 header b{font-size:20px;flex:1;letter-spacing:-.02em}
+#goal{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
+#goal svg{display:block}
+#party{position:fixed;inset:0;display:none;z-index:60;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(255,56,92,.28),transparent 70%)}
+#party.on{display:block;animation:pfade 3.6s ease forwards}
+@keyframes pfade{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#party i{position:absolute;top:-24px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:108%;margin-left:50px;transform:rotate(900deg)}}
+.pbanner{position:absolute;left:50%;top:40%;text-align:center;background:var(--card);color:var(--text);padding:28px 36px;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pb 3.4s ease forwards;display:flex;flex-direction:column;gap:6px}
+.pbanner .pe{font-size:56px;line-height:1}.pbanner b{font-size:24px;letter-spacing:-.02em}.pbanner span{color:var(--mut);font-size:14px}
+@keyframes pb{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}12%{transform:translate(-50%,-50%) scale(1.1);opacity:1}20%{transform:translate(-50%,-50%) scale(1)}85%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.95);opacity:0}}
 .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0}
 .icon-btn:active{transform:scale(.94)}
 main{flex:1;overflow-y:auto;padding:18px 16px 28px;max-width:640px;width:100%;margin:0 auto}
@@ -75,7 +85,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;t
 #modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:30}
 #modal.on{display:flex}#modal>div{background:var(--card);width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:22px;max-height:90vh;overflow:auto}
 #toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:var(--card);padding:12px 18px;border-radius:14px;display:none;z-index:40;max-width:90%;font-weight:600}
-.selbar{position:sticky;bottom:6px;display:flex;gap:6px;align-items:center;background:var(--text);color:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow-x:auto;margin-top:12px}
+.selbar{display:flex;gap:6px;align-items:center;background:var(--text);color:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow-x:auto}
+#selbar{position:sticky;top:8px;z-index:5;margin-bottom:12px}
+#selbar:empty{margin:0}
 .selbar b{white-space:nowrap;margin-right:4px}
 .selbar button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;white-space:nowrap;background:rgba(127,127,127,.25);color:var(--card)}
 .selbar button.del{background:var(--red);color:#fff}
@@ -92,10 +104,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;t
 </style>
 </head>
 <body>
-<header><div class="logo">6</div><b>Trainer 6</b><button class="icon-btn" id="menuBtn" onclick="toggleSettings()" aria-label="Settings"></button></header>
+<header><div class="logo">6</div><b>Trainer 6</b><div id="goal"></div><button class="icon-btn" id="menuBtn" onclick="toggleSettings()" aria-label="Settings"></button></header>
 <main id="view"></main>
 <nav id="tabs"></nav>
-<div id="fx"></div><div id="modal" onclick="if(event.target===this)closeModal()"><div id="mbox"></div></div><div id="toast"></div>
+<div id="party"></div><div id="fx"></div><div id="modal" onclick="if(event.target===this)closeModal()"><div id="mbox"></div></div><div id="toast"></div>
 
 <script>
 /* ===== Translations ===== */
@@ -116,7 +128,7 @@ kTotal:'Total words',kMastery:'Mastery level',kStreak:'Day streak',kAcc:'Accurac
 uiLang:'App language',languages:'Learning languages',tapToSwitch:'Tap a language to make it active.',shownIn:'shown in',learnPh:'Learn (English)',shownPh:'Shown in (German)',addLangBtn:'+ Add language',confirmDelLang:'Delete this language and all its words?',
 gTitle:'Google Sheets sync – {l}',gInfo:'New rows you add in the Sheet are imported automatically (on app start and via “Sync now”).',clientId:'Google OAuth Client ID',openSheet:'Open linked sheet ↗',syncNow:'Sync now',createTpl:'Create template Sheet in Google Drive',chooseSheet:'Choose existing Sheet from Drive',gCols:'Existing sheets must use columns A = {a}, B = {b}, C = example, D = status (leave empty).',
 chooseTitle:'Choose a Sheet',pasteLink:'…or paste a Sheet link',pick:'Select',noSheets:'No sheets found',
-learning:'Learning',batchSize:'Phase-1 batch size',reminder:'Daily reminder',notifyMe:'Notify me when words are due',time:'Time',testNotif:'Send test notification',notifNote:'Android may delay background reminders. Opening the app after your set time also triggers today’s reminder.',
+goalSet:'Daily goal – {l} (phase move-ups)',goalHit:'Daily goal reached!',goalSub:'{n} words moved up today',learning:'Learning',batchSize:'Phase-1 batch size',reminder:'Daily reminder',notifyMe:'Notify me when words are due',time:'Time',testNotif:'Send test notification',notifNote:'Android may delay background reminders. Opening the app after your set time also triggers today’s reminder.',
 permStatus:'Permission: {s}',pGranted:'allowed',pDenied:'blocked',pDefault:'not asked yet',
 nHelpTitle:'Notifications are blocked',nHelpText:'Allow them in Android: Settings → Apps → Trainer 6 (or Chrome) → Notifications → Allow. If you use the website in Chrome: ⋮ → Settings → Site settings → Notifications → allow this site. Then come back and tap the test button again.',
 dbTitle:'Backup to Google Drive',dbInfo:'Saves your words and progress as one file (Trainer6-backup.json) in your Drive, to restore after a reinstall or on a new phone. Automatic backups run on your first tap after opening the app, because Google needs a tap to sign in.',dbMode:'Automatic backup',dbOff:'Off',dbOpen:'Every time I open the app',dbDaily:'Daily',dbWeekly:'Weekly',dbNow:'Back up now',dbRestore:'Restore from Drive',dbLast:'Last backup: {d}',dbNever:'never',dbDone:'Backup saved to Drive ✓',dbNone:'No backup found in Drive',dbConfirm:'Replace ALL current data with the Drive backup?',dbRestored:'Restored from Drive ✓',backup:'Backup',exp:'Export JSON',imp:'Import JSON',
@@ -140,7 +152,7 @@ kTotal:'Wörter gesamt',kMastery:'Lernstand',kStreak:'Tage in Folge',kAcc:'Treff
 uiLang:'App-Sprache',languages:'Lernsprachen',tapToSwitch:'Tippe auf eine Sprache, um sie zu aktivieren.',shownIn:'angezeigt in',learnPh:'Lernen (Englisch)',shownPh:'Angezeigt in (Deutsch)',addLangBtn:'+ Sprache hinzufügen',confirmDelLang:'Diese Sprache und alle Wörter löschen?',
 gTitle:'Google-Sheets-Sync – {l}',gInfo:'Neue Zeilen im Sheet werden automatisch importiert (beim App-Start und über „Jetzt synchronisieren“).',clientId:'Google OAuth Client-ID',openSheet:'Verknüpftes Sheet öffnen ↗',syncNow:'Jetzt synchronisieren',createTpl:'Vorlage in Google Drive erstellen',chooseSheet:'Vorhandenes Sheet aus Drive wählen',gCols:'Vorhandene Sheets benötigen Spalte A = {a}, B = {b}, C = Beispiel, D = Status (leer lassen).',
 chooseTitle:'Sheet auswählen',pasteLink:'…oder Sheet-Link einfügen',pick:'Wählen',noSheets:'Keine Sheets gefunden',
-learning:'Lernen',batchSize:'Stapelgröße Phase 1',reminder:'Tägliche Erinnerung',notifyMe:'Erinnere mich, wenn Wörter fällig sind',time:'Uhrzeit',testNotif:'Testbenachrichtigung senden',notifNote:'Android kann Hintergrund-Erinnerungen verzögern. Öffnest du die App nach der eingestellten Uhrzeit, wird die Erinnerung ebenfalls ausgelöst.',
+goalSet:'Tagesziel – {l} (Phasenaufstiege)',goalHit:'Tagesziel erreicht!',goalSub:'{n} Wörter heute aufgestiegen',learning:'Lernen',batchSize:'Stapelgröße Phase 1',reminder:'Tägliche Erinnerung',notifyMe:'Erinnere mich, wenn Wörter fällig sind',time:'Uhrzeit',testNotif:'Testbenachrichtigung senden',notifNote:'Android kann Hintergrund-Erinnerungen verzögern. Öffnest du die App nach der eingestellten Uhrzeit, wird die Erinnerung ebenfalls ausgelöst.',
 permStatus:'Berechtigung: {s}',pGranted:'erlaubt',pDenied:'blockiert',pDefault:'noch nicht gefragt',
 nHelpTitle:'Benachrichtigungen sind blockiert',nHelpText:'Erlaube sie in Android: Einstellungen → Apps → Trainer 6 (oder Chrome) → Benachrichtigungen → Zulassen. Bei Nutzung der Website in Chrome: ⋮ → Einstellungen → Websiteeinstellungen → Benachrichtigungen → diese Website erlauben. Danach hier erneut auf den Testbutton tippen.',
 dbTitle:'Backup in Google Drive',dbInfo:'Speichert Wörter und Fortschritt als eine Datei (Trainer6-backup.json) in deinem Drive – zum Wiederherstellen nach einer Neuinstallation oder auf einem neuen Handy. Automatische Backups laufen beim ersten Tippen nach dem App-Start, da Google zum Anmelden einen Tipp braucht.',dbMode:'Automatisches Backup',dbOff:'Aus',dbOpen:'Bei jedem App-Start',dbDaily:'Täglich',dbWeekly:'Wöchentlich',dbNow:'Jetzt sichern',dbRestore:'Aus Drive wiederherstellen',dbLast:'Letztes Backup: {d}',dbNever:'nie',dbDone:'Backup in Drive gespeichert ✓',dbNone:'Kein Backup in Drive gefunden',dbConfirm:'ALLE aktuellen Daten durch das Drive-Backup ersetzen?',dbRestored:'Aus Drive wiederhergestellt ✓',backup:'Backup',exp:'JSON exportieren',imp:'JSON importieren',
@@ -164,7 +176,7 @@ kTotal:'Palabras totales',kMastery:'Nivel de dominio',kStreak:'Racha de días',k
 uiLang:'Idioma de la app',languages:'Idiomas de estudio',tapToSwitch:'Toca un idioma para activarlo.',shownIn:'mostrado en',learnPh:'Aprender (inglés)',shownPh:'Mostrado en (alemán)',addLangBtn:'+ Añadir idioma',confirmDelLang:'¿Eliminar este idioma y todas sus palabras?',
 gTitle:'Sincronización con Google Sheets – {l}',gInfo:'Las filas nuevas de la hoja se importan automáticamente (al abrir la app y con «Sincronizar ahora»).',clientId:'ID de cliente OAuth de Google',openSheet:'Abrir hoja vinculada ↗',syncNow:'Sincronizar ahora',createTpl:'Crear hoja plantilla en Google Drive',chooseSheet:'Elegir hoja existente de Drive',gCols:'Las hojas existentes deben usar A = {a}, B = {b}, C = ejemplo, D = estado (dejar vacío).',
 chooseTitle:'Elegir una hoja',pasteLink:'…o pega el enlace de una hoja',pick:'Elegir',noSheets:'No se encontraron hojas',
-learning:'Aprendizaje',batchSize:'Tamaño del lote de fase 1',reminder:'Recordatorio diario',notifyMe:'Avísame cuando haya palabras pendientes',time:'Hora',testNotif:'Enviar notificación de prueba',notifNote:'Android puede retrasar los recordatorios en segundo plano. Abrir la app después de la hora fijada también activa el recordatorio de hoy.',
+goalSet:'Meta diaria – {l} (subidas de fase)',goalHit:'¡Meta diaria alcanzada!',goalSub:'{n} palabras subieron de fase hoy',learning:'Aprendizaje',batchSize:'Tamaño del lote de fase 1',reminder:'Recordatorio diario',notifyMe:'Avísame cuando haya palabras pendientes',time:'Hora',testNotif:'Enviar notificación de prueba',notifNote:'Android puede retrasar los recordatorios en segundo plano. Abrir la app después de la hora fijada también activa el recordatorio de hoy.',
 permStatus:'Permiso: {s}',pGranted:'permitido',pDenied:'bloqueado',pDefault:'aún no solicitado',
 nHelpTitle:'Las notificaciones están bloqueadas',nHelpText:'Permítelas en Android: Ajustes → Aplicaciones → Trainer 6 (o Chrome) → Notificaciones → Permitir. Si usas la web en Chrome: ⋮ → Configuración → Configuración del sitio → Notificaciones → permitir este sitio. Luego vuelve y pulsa de nuevo el botón de prueba.',
 dbTitle:'Copia en Google Drive',dbInfo:'Guarda tus palabras y tu progreso en un archivo (Trainer6-backup.json) en tu Drive, para restaurar tras reinstalar o en un móvil nuevo. Las copias automáticas se hacen al primer toque tras abrir la app, porque Google necesita un toque para iniciar sesión.',dbMode:'Copia automática',dbOff:'Desactivada',dbOpen:'Cada vez que abro la app',dbDaily:'Diaria',dbWeekly:'Semanal',dbNow:'Copiar ahora',dbRestore:'Restaurar desde Drive',dbLast:'Última copia: {d}',dbNever:'nunca',dbDone:'Copia guardada en Drive ✓',dbNone:'No hay copia en Drive',dbConfirm:'¿Reemplazar TODOS los datos actuales con la copia de Drive?',dbRestored:'Restaurado desde Drive ✓',backup:'Copia de seguridad',exp:'Exportar JSON',imp:'Importar JSON',
@@ -233,13 +245,22 @@ function closeModal(){$('#modal').classList.remove('on')}
 function setLang(id){S.active=id;L.active=false;SEL.clear();save();render()}
 function setUi(v){S.settings.ui=v;save();render()}
 const ctxPill=()=>{const l=lang();return l?`<div class="ctx" onclick="toggleSettings()">${esc(l.learn)} <span class="mut">← ${esc(l.native)}</span></div>`:''};
+function goalCount(lid){const td=dk(Date.now());let n=0;for(let i=S.log.length-1;i>=0;i--){const e=S.log[i];if(dk(e.t)!==td)break;if(e.l===lid&&e.ok&&e.p>e.f)n++}return n}
+function renderGoal(){const l=lang(),e=$('#goal');if(!l){e.innerHTML='';return}const g=l.goal||50,n=goalCount(l.id),f=Math.min(1,n/g),R=14,C=2*Math.PI*R;
+  e.innerHTML=`<svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="${R}" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="19" cy="19" r="${R}" fill="none" stroke="${n>=g?'var(--green)':'var(--acc)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 19 19)"/></svg><span>${n}/${g}</span>`}
+function party(n){const p=$('#party');p.innerHTML='';const cols=['#ff385c','#f59e0b','#22c55e','#0ea5e9','#a855f7','#fde047'];
+  for(let i=0;i<80;i++){const c=document.createElement('i');c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${Math.random()*.9}s;animation-duration:${1.8+Math.random()*1.5}s`;p.appendChild(c)}
+  const b=document.createElement('div');b.className='pbanner';b.innerHTML=`<div class="pe">🎉</div><b>${t('goalHit')}</b><span>${t('goalSub',{n})}</span>`;p.appendChild(b);
+  p.classList.remove('on');void p.offsetWidth;p.classList.add('on');setTimeout(()=>{p.classList.remove('on');p.innerHTML=''},3700);if(navigator.vibrate)navigator.vibrate([60,40,60,40,120])}
 function render(){
   document.documentElement.lang=ui();
   $('#menuBtn').innerHTML=tab==='set'?IC.close:IC.menu;
   $('#tabs').innerHTML=TABS.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="setTab('${x[0]}')">${IC[x[0]]}${t(x[1])}</button>`).join('');
   const v=$('#view');
-  if(!S.langs.length&&tab!=='set'){v.innerHTML=onboarding();return}
+  if(!S.langs.length&&tab!=='set'){renderGoal();v.innerHTML=onboarding();return}
+  renderGoal();
   v.innerHTML={learn:vLearn,words:vWords,stats:vStats,set:vSettings}[tab]();
+  const sc=$('#chartsc');if(sc)sc.scrollLeft=sc.scrollWidth;
   if(tab==='words'){renderList();renderBar()}
   if(tab==='learn'&&L.active&&L.stage==='ask')setTimeout(()=>$('#ans')?.focus(),50);
 }
@@ -280,6 +301,7 @@ function vLearn(){
 function checkAns(){L.typed=$('#ans').value;L.stage='result';render()}
 function ans(ok){
   const w=L.cur;if(!w)return;const r=applyAnswer(w,ok);save();L.done++;L.last=w.id;
+  if(ok&&r.to>r.from){const gl=S.langs.find(l=>l.id===w.lang),td=dk(Date.now()),n=goalCount(w.lang);if(gl&&n>=(gl.goal||50)&&gl.goalDay!==td){gl.goalDay=td;save();setTimeout(()=>party(n),350)}}
   fx(ok,r.from,r.to);
   L.cur=nextCard(lang().id,w.id);L.stage='ask';L.typed='';render();
 }
@@ -315,8 +337,8 @@ function vWords(){
   return`${ctxPill()}<div class="card"><div class="row"><h3 style="margin:0">${t('addTitle')}</h3><button class="icon-btn" style="flex:0 0 42px;margin-left:auto" onclick="addOpen=!addOpen;render()">${addOpen?IC.close:'<span style="font-size:24px;line-height:1">+</span>'}</button></div>
   ${addOpen?`<div style="margin-top:12px"><label>${esc(lg.native)}</label><input id="a1" autocapitalize="off"><label>${esc(lg.learn)}</label><input id="a2" autocapitalize="off"><label>${t('exOpt')}</label><textarea id="a3"></textarea>
   <button class="btn primary block" onclick="addWord()">${t('add')}</button></div>`:''}</div>
-  <div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">${t('nWords',{n:total})}</h3><button class="btn" style="flex:0 0 auto;margin-left:auto;padding:9px 16px" onclick="toggleSel()">${selMode?t('cancel'):t('select')}</button></div>
-  <input placeholder="${esc(t('search'))}" value="${esc(q)}" oninput="q=this.value;renderList();renderBar()"><div id="wl"></div></div><div id="selbar"></div>`}
+  <div id="selbar"></div><div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">${t('nWords',{n:total})}</h3><button class="btn" style="flex:0 0 auto;margin-left:auto;padding:9px 16px" onclick="toggleSel()">${selMode?t('cancel'):t('select')}</button></div>
+  <input placeholder="${esc(t('search'))}" value="${esc(q)}" oninput="q=this.value;renderList();renderBar()"><div id="wl"></div></div>`}
 function toggleSel(){selMode=!selMode;SEL.clear();render()}
 function listHtml(f){return f.slice(0,200).map(w=>`<div class="w" onclick="rowTap('${w.id}')">${selMode?`<span class="cb ${SEL.has(w.id)?'on':''}">${SEL.has(w.id)?'✓':''}</span>`:''}<div class="t"><b>${esc(w.term)}</b> – ${esc(w.answer)}${w.note?`<small>${esc(w.note)}</small>`:''}</div><span class="chip" style="background:${PC[stage(w)]}">${w.done?'✓':'P'+w.phase}</span></div>`).join('')+(f.length>200?`<p class="mut">${t('more',{n:f.length-200})}</p>`:'')}
 function renderList(){const e=$('#wl');if(e)e.innerHTML=listHtml(filtered())}
@@ -343,10 +365,16 @@ function agg(lid){const day={},mon={},yr={},O=()=>({c:0,w:0,u:0,a:0});
 const gv=(m,k,p)=>(m[k]&&m[k][p])||0;
 function sumDays(day,from,n,p){let s=0;for(let i=0;i<n;i++){const d=new Date(from);d.setDate(d.getDate()-i);s+=gv(day,dk(d),p)}return s}
 function delta(a,b){if(!b)return a?`<span class="up">${t('isNew')}</span>`:'–';const p=Math.round((a-b)/b*100);return`<span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${p}%</span>`}
-function stackChart(labels,series,colors){const W=320,H=150,n=labels.length,bw=W/n;const mx=Math.max(1,...labels.map((_,i)=>series.reduce((a,s)=>a+s[i],0)));
-  let g='';labels.forEach((lb,i)=>{let y=H;series.forEach((s,k)=>{const h=s[i]/mx*(H-8);y-=h;if(h>0)g+=`<rect x="${i*bw+bw*.12}" y="${y}" width="${bw*.76}" height="${h}" rx="3" fill="${colors[k]}"/>`});
-    if(n<=12||i%Math.ceil(n/10)===0)g+=`<text x="${i*bw+bw/2}" y="${H+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${lb}</text>`});
-  return`<svg viewBox="0 0 ${W} ${H+20}" width="100%">${g}</svg>`}
+function stackChart(labels,series,colors){
+  const n=labels.length,PL=32,W=n>12?PL+n*26:320,H=150,T=10,bw=(W-PL-4)/n;
+  const tot=Math.max(1,...labels.map((_,i)=>series.reduce((a,x)=>a+x[i],0)));
+  let step,max;if(tot<=4){step=1;max=Math.ceil(tot)}else{const p=Math.pow(10,Math.floor(Math.log10(tot/4)));step=[1,2,3,4,5,6,8,10].map(m=>m*p).find(v=>v*4>=tot);max=step*4}
+  const Y=v=>H-v/max*(H-T);let g='';
+  for(let v=0;v<=max;v+=step)g+=`<line x1="${PL}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${PL-6}" y="${Y(v)+3}" font-size="9" text-anchor="end" fill="var(--mut)">${v}</text>`;
+  labels.forEach((lb,i)=>{let y=H;series.forEach((x,k)=>{const h=x[i]/max*(H-T);y-=h;if(h>0){g+=`<rect x="${PL+i*bw+bw*.12}" y="${y}" width="${bw*.76}" height="${h}" rx="3" fill="${colors[k]}"/>`;
+      if(h>=12&&bw*.76>=String(x[i]).length*5.5+2)g+=`<text x="${PL+i*bw+bw/2}" y="${y+h/2+3.5}" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">${x[i]}</text>`}});
+    g+=`<text x="${PL+i*bw+bw/2}" y="${H+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${lb}</text>`});
+  return`<div id="chartsc" style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H+20}" style="display:block;width:${n>12?W+'px':'100%'}">${g}</svg></div>`}
 function vStats(){
   const lg=lang(),c=counts(lg.id),A=agg(lg.id),now=new Date(),LC=LOC[ui()];
   const lgs=S.log.filter(l=>l.l===lg.id);
@@ -391,7 +419,7 @@ function vSettings(){
   <button class="btn block" onclick="createTemplate()">${t('createTpl')}</button><div style="height:8px"></div>
   <button class="btn block" onclick="chooseSheet()">${t('chooseSheet')}</button>
   <p class="mut">${t('gCols',{a:esc(lg.native),b:esc(lg.learn)})}</p></div>`:''}
-  <div class="card"><h3>${t('learning')}</h3><label>${t('batchSize')}</label><input type="number" min="5" max="100" value="${st.batch}" onchange="S.settings.batch=Math.max(5,+this.value||30);save()" style="margin-bottom:0"></div>
+  <div class="card"><h3>${t('learning')}</h3>${lg?`<label>${t('goalSet',{l:esc(lg.learn)})}</label><input type="number" min="1" max="2000" value="${lg.goal||50}" onchange="lang().goal=Math.max(1,+this.value||50);save();render()">`:''}<label>${t('batchSize')}</label><input type="number" min="5" max="100" value="${st.batch}" onchange="S.settings.batch=Math.max(5,+this.value||30);save()" style="margin-bottom:0"></div>
   <div class="card"><h3>${t('reminder')}</h3><label class="row" style="font-size:15px;color:var(--text);font-weight:500"><span>${t('notifyMe')}</span><input type="checkbox" style="flex:0 0 24px;width:24px;height:24px;margin:0" ${st.notify?'checked':''} onchange="toggleNotify(this.checked)"></label>
   <label style="display:block;margin-top:12px">${t('time')}</label><input type="time" value="${st.notifyTime}" onchange="S.settings.notifyTime=this.value;save()">
   <button class="btn block" onclick="testNotif()">${t('testNotif')}</button>
