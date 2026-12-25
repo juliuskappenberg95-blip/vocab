@@ -245,6 +245,9 @@ function closeModal(){$('#modal').classList.remove('on')}
 function setLang(id){S.active=id;L.active=false;SEL.clear();save();render()}
 function setUi(v){S.settings.ui=v;save();render()}
 const ctxPill=()=>{const l=lang();return l?`<div class="ctx" onclick="toggleSettings()">${esc(l.learn)} <span class="mut">← ${esc(l.native)}</span></div>`:''};
+// NOTE: inline handlers can't call lang() directly (element.lang shadows it), so these are named helpers
+function setGoal(el,blur){const v=parseInt(el.value),l=lang();if(v>=1){l.goal=v;save();renderGoal()}else if(blur)el.value=l.goal||50}
+function setBatch(el,blur){const v=parseInt(el.value);if(v>=5){S.settings.batch=v;save()}else if(blur)el.value=S.settings.batch||30}
 function goalCount(lid){const td=dk(Date.now());let n=0;for(let i=S.log.length-1;i>=0;i--){const e=S.log[i];if(dk(e.t)!==td)break;if(e.l===lid&&e.ok&&e.p>e.f)n++}return n}
 function renderGoal(){const l=lang(),e=$('#goal');if(!l){e.innerHTML='';return}const g=l.goal||50,n=goalCount(l.id),f=Math.min(1,n/g),R=14,C=2*Math.PI*R;
   e.innerHTML=`<svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="${R}" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="19" cy="19" r="${R}" fill="none" stroke="${n>=g?'var(--green)':'var(--acc)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 19 19)"/></svg><span>${n}/${g}</span>`}
@@ -419,7 +422,7 @@ function vSettings(){
   <button class="btn block" onclick="createTemplate()">${t('createTpl')}</button><div style="height:8px"></div>
   <button class="btn block" onclick="chooseSheet()">${t('chooseSheet')}</button>
   <p class="mut">${t('gCols',{a:esc(lg.native),b:esc(lg.learn)})}</p></div>`:''}
-  <div class="card"><h3>${t('learning')}</h3>${lg?`<label>${t('goalSet',{l:esc(lg.learn)})}</label><input type="number" min="1" max="2000" value="${lg.goal||50}" oninput="const v=parseInt(this.value);if(v>=1){lang().goal=v;save();renderGoal()}" onblur="if(!(parseInt(this.value)>=1))this.value=lang().goal||50">`:''}<label>${t('batchSize')}</label><input type="number" min="5" max="100" value="${st.batch}" oninput="const v=parseInt(this.value);if(v>=5){S.settings.batch=v;save()}" onblur="if(!(parseInt(this.value)>=5))this.value=S.settings.batch||30" style="margin-bottom:0"></div>
+  <div class="card"><h3>${t('learning')}</h3>${lg?`<label>${t('goalSet',{l:esc(lg.learn)})}</label><input type="number" min="1" max="2000" value="${lg.goal||50}" oninput="setGoal(this)" onblur="setGoal(this,true)">`:''}<label>${t('batchSize')}</label><input type="number" min="5" max="100" value="${st.batch}" oninput="setBatch(this)" onblur="setBatch(this,true)" style="margin-bottom:0"></div>
   <div class="card"><h3>${t('reminder')}</h3><label class="row" style="font-size:15px;color:var(--text);font-weight:500"><span>${t('notifyMe')}</span><input type="checkbox" style="flex:0 0 24px;width:24px;height:24px;margin:0" ${st.notify?'checked':''} onchange="toggleNotify(this.checked)"></label>
   <label style="display:block;margin-top:12px">${t('time')}</label><input type="time" value="${st.notifyTime}" onchange="S.settings.notifyTime=this.value;save()">
   <button class="btn block" onclick="testNotif()">${t('testNotif')}</button>
